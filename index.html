@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayfulloh Zokirov | Pro Developer</title>
+  
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23030712' stroke='%2300ff88' stroke-width='6'/%3E%3Ctext x='50%25' y='68%25' font-family='monospace' font-size='50' font-weight='bold' fill='%2300ff88' text-anchor='middle'%3E&gt;_%3C/text%3E%3C/svg%3E">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: { cyan: '#0ff', blue: '#0055ff', purple: '#b026ff' }
+          },
+          backgroundImage: {
+            'cyber-grid': 'linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap');
+
+    * { cursor: none; }
+    
+    body {
+      background-color: #030712;
+      color: #e2e8f0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      background-size: 40px 40px;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-outline {
+      position: fixed;
+      top: 0; left: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .cursor-dot { width: 8px; height: 8px; background-color: #0ff; }
+    .cursor-outline {
+      width: 40px; height: 40px;
+      border: 2px solid rgba(0, 255, 255, 0.5);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .text-glow {
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 85, 255, 0.5);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(to right, #0ff, #b026ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .btn-gradient {
+      position: relative;
+      background: #030712;
+      border-radius: 0.5rem;
+      z-index: 1;
+    }
+    .btn-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 0.6rem;
+      background: linear-gradient(45deg, #0ff, #b026ff, #0ff);
+      z-index: -1;
+      animation: borderGlow 3s linear infinite;
+      background-size: 200%;
+    }
+    @keyframes borderGlow { 0% { background-position: 0% 0%; } 100% { background-position: 200% 0%; } }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: #0055ff; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0ff; }
+  </style>
+</head>
+<body class="bg-cyber-grid bg-fixed relative">
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-50 glass-panel py-4 px-8 flex justify-between items-center">
+    <div class="text-2xl font-bold gradient-text tracking-widest">&lt;S.Z /&gt;</div>
+    <div class="hidden md:flex gap-8 font-semibold text-sm">
+      <a href="#about" class="hover:text-neon-cyan hover:text-glow transition-all">Haqimda</a>
+      <a href="#skills" class="hover:text-neon-cyan hover:text-glow transition-all">Stack</a>
+      <a href="#targets" class="hover:text-neon-cyan hover:text-glow transition-all">Kompaniyalar</a>
+      <a href="#projects" class="hover:text-neon-cyan hover:text-glow transition-all">Loyihalar</a>
+    </div>
+    <a href="#contact" class="btn-gradient px-6 py-2 font-bold text-white hover:scale-105 transition-transform cursor-pointer">
+      Aloqa
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative pt-20" id="about">
+    <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-neon-cyan rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-neon-purple rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-pulse delay-1000"></div>
+
+    <div data-aos="fade-down" class="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-neon-cyan/50 bg-neon-cyan/10 text-neon-cyan text-sm shadow-[0_0_15px_rgba(0,255,255,0.2)]">
+      <i class="fa-solid fa-bolt"></i> Open for opportunities
+    </div>
+    
+    <h1 class="text-5xl md:text-8xl font-bold mb-6" data-aos="zoom-in" data-aos-delay="100">
+      Sayfulloh <span class="gradient-text">Zokirov</span>
+    </h1>
+    
+    <div class="text-2xl md:text-4xl font-semibold mb-8 h-12" data-aos="fade-up" data-aos-delay="200">
+      Men <span id="typed-text" class="text-neon-cyan text-glow"></span> yozaman.
+    </div>
+
+    <p class="max-w-2xl text-gray-400 mb-10 text-lg leading-relaxed" data-aos="fade-up" data-aos-delay="300">
+      Frontend & AI Developer. React, Next.js, AI Agentlar va zamonaviy arxitektura yordamida global talablarga javob beruvchi loyihalar quramiz.
+    </p>
+
+    <div class="flex gap-6 z-10" data-aos="fade-up" data-aos-delay="400">
+      <a href="#projects" class="btn-gradient px-8 py-3.5 font-bold text-white shadow-[0_0_20px_rgba(0,255,255,0.3)] hover:shadow-[0_0_30px_rgba(0,255,255,0.6)] transition-all">
+        Loyihalarni ko'rish
+      </a>
+      <a href="https://github.com" target="_blank" class="glass-panel px-8 py-3.5 rounded-lg font-bold flex items-center gap-2 hover:bg-white/10 transition-colors border border-gray-700">
+        <i class="fa-brands fa-github text-xl"></i> GitHub
+      </a>
+    </div>
+  </main>
+
+  <!-- Skills Marquee -->
+  <div class="w-full overflow-hidden glass-panel py-6 border-y border-neon-cyan/20 flex z-20 relative" id="skills">
+    <div class="flex whitespace-nowrap animate-[marquee_20s_linear_infinite] gap-12 px-6 text-xl font-bold text-gray-400">
+      <span class="hover:text-neon-cyan transition-colors"><i class="fa-brands fa-react text-cyan-400 mr-2"></i>React.js</span>
+      <span class="hover:text-white transition-colors">Next.js</span>
+      <span class="hover:text-blue-500 transition-colors text-blue-400">TypeScript</span>
+      <span class="hover:text-cyan-400 transition-colors">Tailwind CSS</span>
+      <span class="hover:text-blue-400 transition-colors">Material UI</span>
+      <span class="hover:text-red-400 transition-colors">Ant Design</span>
+      <span class="hover:text-purple-400 transition-colors"><i class="fa-solid fa-robot mr-2"></i>AI Agents</span>
+      <span class="hover:text-yellow-400 transition-colors">Prompt Engineering</span>
+    </div>
+  </div>
+
+  <style> @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } } </style>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <!-- Targets SVG Company Icons -->
+    <section id="targets" class="py-32">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text" data-aos="fade-up">Orzudagi Kompaniyalar</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        
+        <!-- 1. Google Cloud Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="50">
+          <div class="w-14 h-14 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 192 192" class="w-full h-full">
+              <path fill="#4285F4" d="M149.33 138.67h-96A37.33 37.33 0 0 1 16 101.33c0-18.4 13.33-33.86 31.2-36.8A53.33 53.33 0 0 1 149.33 53.33c1.6 0 3.2.13 4.8.4A42.67 42.67 0 0 1 149.33 138.67z"/>
+              <path fill="#EA4335" d="M101.33 53.33c-3.73 0-7.33.4-10.8 1.2L74.8 70.26A53.07 53.07 0 0 1 101.33 53.33z"/>
+              <path fill="#FBBC04" d="M47.2 64.53C35.2 66.53 25.87 75.33 21.6 86.67l17.73 17.73c2-7.87 7.73-14.27 15.33-17.07l-7.46-22.8z"/>
+              <path fill="#34A853" d="M53.33 138.67h48v-21.34H53.33z"/>
+              <path fill="#4285F4" d="M101.33 138.67h48a42.67 42.67 0 0 0 0-85.34c-1.6 0-3.2.14-4.8.4l-14.53 14.54a21.33 21.33 0 0 1 19.33 21.07 21.33 21.33 0 0 1-21.33 21.33h-26.67v28z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">Google Cloud</span>
+        </div>
+
+        <!-- 2. Microsoft Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="100">
+          <div class="w-12 h-12 grid grid-cols-2 gap-1 group-hover:scale-110 transition-transform">
+            <div class="bg-[#f25022] rounded-sm"></div>
+            <div class="bg-[#7fba00] rounded-sm"></div>
+            <div class="bg-[#00a4ef] rounded-sm"></div>
+            <div class="bg-[#ffb900] rounded-sm"></div>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">Microsoft</span>
+        </div>
+
+        <!-- 3. Google 'G' Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="150">
+          <div class="w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 48 48" class="w-full h-full">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">Google</span>
+        </div>
+
+        <!-- 4. Meta Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="200">
+          <div class="w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 512 512" class="w-full h-full fill-[#0668E1]">
+              <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z" style="display:none;"/>
+              <!-- Official Meta Loop SVG Path -->
+              <path d="M373.6 128c-44.5 0-77.9 24.3-97.6 57.5-19.7-33.2-53.1-57.5-97.6-57.5-66.9 0-121.4 54.5-121.4 121.4 0 66.8 54.5 121.4 121.4 121.4 49.3 0 84.7-27.9 101.4-60.8 16.7 32.9 52.1 60.8 101.4 60.8 66.8 0 121.4-54.5 121.4-121.4C502.2 182.5 440.4 128 373.6 128zm-195.2 196.4c-42.3 0-76.5-34.2-76.5-76.5 0-42.3 34.2-76.5 76.5-76.5 35.8 0 65.6 24.8 74.3 58.7-2.3 6.2-5.4 12.3-9.1 18.2-13.3 21.2-38.3 56.1-65.2 56.1zm195.2 0c-26.9 0-51.9-34.9-65.2-56.1-3.7-5.9-6.8-12-9.1-18.2 8.7-33.9 38.5-58.7 74.3-58.7 42.3 0 76.5 34.2 76.5 76.5 0 42.3-34.2 76.5-76.5 76.5z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">Meta</span>
+        </div>
+
+        <!-- 5. Amazon Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="250">
+          <div class="w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 24 24" class="w-full h-full fill-[#FF9900]">
+              <path d="M13.9 11.2c-.1 0-.3 0-.4.1-.7.7-1.3 1.3-1.6 1.7-.5-.6-1.3-1.2-2.3-1.2-1.7 0-3 1.4-3 3.3 0 1.9 1.2 3.1 3 3.1 1.2 0 2.2-.6 2.7-1.5v1.2h2.2v-6.7h-.6zm-2 4.9c-.4.6-1 1-1.6 1-1 0-1.7-.7-1.7-1.8 0-1.1.7-1.9 1.7-1.9.6 0 1.2.4 1.6 1v1.7z"/>
+              <path d="M21.7 18.9c-2.6 2-6.5 3.1-9.9 3.1-4.7 0-8.9-1.8-12.1-4.8-.3-.3 0-.6.3-.4 3.4 2 7.6 3.1 11.9 3.1 3.1 0 6.7-.9 9.3-2.6.5-.4.9.3.5.6zm1.1-1.3c-.3-.4-2.1-.2-3.1 0-.3 0-.4-.3-.1-.5 1.6-1.2 4.3-.8 4.6-.4.4.4-.1 3.1-1.7 4.4-.2.2-.5.1-.4-.2.4-.9 1-2.9.7-3.3z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">Amazon</span>
+        </div>
+
+        <!-- 6. YouTube Icon -->
+        <div class="tilt-card glass-panel rounded-2xl p-6 flex flex-col items-center justify-center gap-4 group" data-tilt data-tilt-glare data-tilt-max-glare="0.5" data-aos="zoom-in" data-aos-delay="300">
+          <div class="w-14 h-14 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 24 24" class="w-full h-full">
+              <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+              <path fill="#FFFFFF" d="m9.545 15.568 6.273-3.568-6.273-3.568z"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm tracking-wider text-gray-300">YouTube</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects" class="py-20">
+      <h2 class="text-4xl md:text-5xl font-bold mb-16 gradient-text" data-aos="fade-right">Mening Loyihalarim</h2>
+      <div id="projectsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- JS render -->
+      </div>
+    </section>
+
+    <!-- Contact 3D Box -->
+    <section id="contact" class="py-32 flex justify-center" data-aos="fade-up">
+      <div class="tilt-card glass-panel border border-neon-cyan/50 p-12 rounded-3xl text-center max-w-2xl w-full relative" data-tilt data-tilt-scale="1.05">
+        <div class="absolute -inset-1 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-3xl blur opacity-20"></div>
+        <h3 class="text-4xl font-bold mb-8 relative z-10">Aloqaga Chiqish</h3>
+        
+        <div class="space-y-6 relative z-10 text-lg">
+          <a href="mailto:sayfullloh822@gmail.com" class="flex items-center justify-center gap-4 p-4 rounded-xl bg-black/50 hover:bg-neon-cyan/10 border border-gray-800 hover:border-neon-cyan transition-all group">
+            <i class="fa-solid fa-envelope text-neon-cyan text-2xl group-hover:scale-125 transition-transform"></i>
+            <span class="font-bold tracking-wide">sayfullloh822@gmail.com</span>
+          </a>
+          <a href="tel:+998937319545" class="flex items-center justify-center gap-4 p-4 rounded-xl bg-black/50 hover:bg-neon-cyan/10 border border-gray-800 hover:border-neon-cyan transition-all group">
+            <i class="fa-solid fa-phone text-neon-cyan text-2xl group-hover:scale-125 transition-transform"></i>
+            <span class="font-bold tracking-wide">+998 93 731 95 45</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="glass-panel py-8 text-center text-gray-500 border-t border-neon-cyan/20">
+    <p>&copy; 2026 Sayfulloh Zokirov. Kelajak kodi.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+  
+  <script>
+    const cursorDot = document.querySelector(".cursor-dot");
+    const cursorOutline = document.querySelector(".cursor-outline");
+    window.addEventListener("mousemove", (e) => {
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+      cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+    });
+
+    new Typed('#typed-text', {
+      strings: ['Zamonaviy Veb Ilovalar', 'AI Agent Platformalar', 'Next.js Arxitekturalar', 'Kreativ UI Interfeyslar'],
+      typeSpeed: 50,
+      backSpeed: 30,
+      loop: true
+    });
+
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    const myProjects = [
+      {
+        title: "AI Prompt Generator",
+        desc: "Sun'iy intellekt uchun mukammal promptlar yaratuvchi tizim.",
+        tech: ["Next.js", "TypeScript", "Tailwind", "AI"],
+        link: "#"
+      },
+      {
+        title: "SaaS Dashboard",
+        desc: "Kompaniyalar uchun ma'lumotlarni tahlil qiluvchi chiroyli va qulay CRM interfeysi.",
+        tech: ["React.js", "Material UI", "Recharts"],
+        link: "#"
+      },
+      {
+        title: "E-Commerce Bot & WebApp",
+        desc: "Telegram bot va veb sayt integratsiyasi. Onlayn buyurtmalar tizimi.",
+        tech: ["JavaScript", "Node.js", "API"],
+        link: "#"
+      }
+    ];
+
+    const container = document.getElementById("projectsContainer");
+    container.innerHTML = myProjects.map((p, i) => `
+      <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between h-full group hover:border-neon-cyan transition-colors" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <div>
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-full bg-neon-cyan/10 flex items-center justify-center text-neon-cyan border border-neon-cyan/30 group-hover:bg-neon-cyan group-hover:text-black transition-colors">
+              <i class="fa-solid fa-code text-xl"></i>
+            </div>
+            <a href="${p.link}" class="text-gray-500 hover:text-neon-cyan transition-colors"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-white">${p.title}</h3>
+          <p class="text-gray-400 mb-6">${p.desc}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${p.tech.map(t => `<span class="px-3 py-1 rounded-full bg-black/50 text-neon-cyan text-xs font-bold border border-neon-cyan/20">${t}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
